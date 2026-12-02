@@ -1,0 +1,111 @@
+﻿% !TEX TS-program = lualatex
+% !TEX encoding = UTF-8
+\documentclass[a4paper,11pt,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[margin=19mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage{unicode-math}
+\setmathfont{Latin Modern Math}
+\usepackage[hidelinks,unicode]{hyperref}
+\hypersetup{pdftitle={等部完全多部图分解的有限域构造}}
+\setlength{\parskip}{0.26em}
+\setlength{\parindent}{2em}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}{引理}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\proofname}{证明}
+\setlength{\emergencystretch}{2em}
+\newcommand{\FF}{\mathbb F}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries 等部完全多部图分解的有限域构造}\\[0.45em]
+  {\large Keith Edwards 的 BCC18.19}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+设 $H$ 是任意至少含一条边的有限 $r$ 部简单图。我们构造一个由 $H$ 的副本逐边分解的等部完全 $r$ 部图。构造先用对称性得到等重覆盖，再用有限域上的多项式插值把重覆盖变成精确分解。相同方法适用于任意具有分数 $H$ 分解的有限宿主图。对于 Edwards 原题，存在性也可由 Keevash 的多部设计定理推出。
+
+\section{问题与结论}
+在 2001 年第十八届英国组合数学会议上，Keith Edwards 问，对任意 $r$ 部图 $H$，是否存在正整数 $n$，使每部各有 $n$ 个顶点的完全 $r$ 部图可以分解成 $H$ 的副本。原题记载了 $r=2,3$ 的肯定答案 \cite{edwards}。Edwards 后来发表了三部情形的证明 \cite{tripartite}。这里的副本是普通子图。每条宿主边须恰好属于一个副本，副本可以共享顶点。
+
+\begin{theorem}\label{thm:main}
+设 $r\ge2$，$H$ 是具有 $r$ 部着色且至少有一条边的有限简单图。存在正整数 $n$，使完全等部图 $K_{n,\ldots,n}$ 可以分解成 $H$ 的副本。副本保留 $H$ 的给定部划分，各部允许在宿主的部之间置换。
+\end{theorem}
+
+$H$ 可以有孤立点或空着色类。若 $r\ge2$ 且 $H$ 无边，则每个 $n\ge1$ 的宿主都有边，因此无解。若 $r=1$，宿主无边，空副本族给出边分解。
+
+\section{把等重覆盖提升为精确分解}
+对有限简单图 $B$ 和整数 $t\ge1$，记 $B^{(t)}$ 为均匀扩张。每个基图顶点替换成 $t$ 个互不相邻的顶点。每条基图边替换成对应两组顶点之间的完全二部图。
+
+\begin{lemma}\label{lem:lift}
+设 $H$ 是至少有一条边的有限简单图。若一列 $H$ 副本将有限简单图 $B$ 的每条边恰好覆盖 $L_0\ge1$ 次，则存在 $t\ge1$，使 $B^{(t)}$ 的边可以精确分解成 $H$ 的副本。这些副本各自投影到原列的一个副本。
+\end{lemma}
+
+\begin{proof}
+基图无边时用空分解。若 $L_0=1$，取 $t=1$。以下设基图有边且 $L_0>1$。用 $D$ 表示基图的最大度，记 $h=|V(H)|$。选择正整数 $a$ 使 $2^a\ge Dh$，把原列完整重复 $L_0^{a-1}$ 次。现在每条边恰好出现 $L=L_0^a$ 次。写 $L_0=\prod_{j=1}^s p_j^{b_j}$，其中 $p_j$ 为互异素数，并令
+\[
+ R=\prod_{j=1}^s \FF_{p_j^{a b_j}},\qquad |R|=L,\qquad t=L^D.
+\]
+每个因子域至少有 $Dh$ 个元素。把基图顶点 $v$ 的替换顶点写成 $(v,x)$，其中 $x\in R^D$。在 $v$ 的 $D$ 个坐标中，给每条与 $v$ 关联的基图边 $e$ 指派不同的坐标 $i(v,e)$。
+
+任意指定每条基图边的方向 $e=(u,v)$。记 $I_e$ 为含边 $e$ 的副本出现位置的集合。给每条边独立选择一个双射 $k_e\colon I_e\to R$。对于 $C\in I_e$，把 $B^{(t)}$ 中满足
+\begin{equation}\label{eq:fiber}
+ x_v\bigl(i(v,e)\bigr)-x_u\bigl(i(u,e)\bigr)=k_e(C)
+\end{equation}
+的边 $(u,x_u)(v,x_v)$ 分配给出现位置 $C$。每条扩张边的左端式有唯一的差值，所以恰好获分配给一个出现位置。
+
+现在固定一个出现位置 $C$。对 $C$ 的每个顶点 $w$ 放置 $D$ 个坐标位置 $(w,i)$。对 $C$ 的每条边 $e=(u,v)$，把 $(u,i(u,e))$ 和 $(v,i(v,e))$ 配成一对。由于在同一个顶点上不同边使用不同的坐标，这些对彼此不相交。每一对形成一个类，其余位置各自形成一个类。总共有至多 $Dh$ 个类。选取评价点 $\alpha_A\in R$，每类 $A$ 一个，要求在每个因子域内，各类的评价点投影两两不同。各因子域的大小保证可以这样选取。对多项式在这些点取值是 Bush 正交阵构造的基本方法 \cite{bush}。
+
+令 $d=2D-1$，让 $P$ 遍历 $R[T]$ 中次数小于 $d$ 的多项式，零多项式也包括在内。每个 $P$ 产生一个 $C$ 的提升副本。若 $(w,i)$ 属于类 $A$，定义
+\begin{equation}\label{eq:lift}
+ x_w(i)=P(\alpha_A)+\beta_{w,i},
+ \qquad
+ \beta_{w,i}=
+ \begin{cases}
+  k_e(C), & (w,i)=(v,i(v,e))\text{ 是某对的终点位置},\\
+  0, & \text{其余情形}.
+ \end{cases}
+\end{equation}
+把 $w$ 映到 $(w,x_w)$，选取与 $C$ 的边对应的边。基图顶点互异保证嵌入是单射，因而孤立点也被保留。公式 \eqref{eq:lift} 保证每条提升边满足 \eqref{eq:fiber}。
+
+对于固定的 $e=(u,v)$，两端共有 $2D$ 个位置，其中只有该边对应的一对位置属于同一个类。故这些位置用到恰好 $d$ 个类。任给符合 \eqref{eq:fiber} 的目标边，把各坐标减去 \eqref{eq:lift} 中的常数。配对的两个值相等，于是得到 $d$ 个独立指定的评价值。在每个因子域内，拉格朗日插值给出唯一的次数小于 $d$ 的多项式。把各域的系数组合起来，就得到唯一的 $P\in R[T]$。因此，分配给 $C$ 的每条宿主边恰好出现在一个提升副本中。合并所有出现位置的提升副本，得出精确分解。
+\end{proof}
+
+\paragraph{分数覆盖的等价刻画}
+分数 $H$ 分解给每个副本赋予非负权重，使每条边上各权重之和为 $1$。这是有限有理线性方程和不等式组。有实数解时也有有理数解。例如选取正权重数最少的解，其对应的边关联矩阵列必须线性无关。否则可沿一条齐次解移动，直至某个正权重变为零。对这些线性无关的列解有理线性方程组，得到有理解。通分所得的整数重覆盖符合引理 \ref{lem:lift}。反过来，若 $B^{(t)}$ 具有逐边分解，且每个副本投影到 $B$ 的一个副本，则把这些投影各赋权 $1/t^2$，便得到 $B$ 的分数分解。
+
+\section{由对称性得到重覆盖}
+\begin{proof}[定理 \ref{thm:main} 的证明]
+设 $m\ge1$ 为 $H$ 最大着色类的大小，取基图 $B=K_{m,\ldots,m}$，把 $H$ 嵌入其中。由任意部置换以及各部内的任意顶点置换生成的自同构群 $\Gamma$ 在宿主边集上传递。把初始副本在每个 $\gamma\in\Gamma$ 下的像各列入一次，允许重复。边传递性保证每条边的覆盖次数都是同一个正整数
+\[
+ L_0=\frac{|\Gamma|\,|E(H)|}{|E(B)|}
+     =\frac{r!\,(m!)^r\,|E(H)|}{\binom r2m^2}.
+\]
+应用引理 \ref{lem:lift}。扩张 $B^{(t)}$ 仍为完全 $r$ 部图，每部有 $n=mt$ 个顶点。投影保持部信息，得到所需的分解。
+\end{proof}
+
+\section{已有存在性结果}
+取给定着色的 $H$ 在 $r!$ 个部置换下的互不相交副本之并，记为 $F$。在 $F$ 中每对部之间都有
+$b=2(r-2)!\,|E(H)|$ 条边。Keevash 的完全多部扩张定理（\cite{keevash}，定理 3.3）也适用于 $F$ 和充分大的 $b$ 的倍数 $n$。空集处的边型计数向量由 $F$ 的对应向量乘 $n^2/b$ 得到。宿主第 $i$ 部每个顶点处的边型向量由 $F$ 第 $i$ 部所有顶点的对应向量之和乘 $n/b$ 得到。每个边型的单位向量由该型的一条边得到。因此所需的整除条件成立。将所得的 $F$ 副本拆成 $H$ 副本，即得到 Edwards 问题的肯定答案。以重覆盖中的全部副本为不交并，并按它们投影到的基图顶点分部，同样可以由 Keevash 的定理推出引理 \ref{lem:lift} 的存在性。此时每种基图边对应的边型都有 $L_0$ 条边。取扩张倍数 $t$ 为充分大的 $L_0$ 的倍数，用相同的边型计数即可验证整除条件。有限域证明则给出显式的扩张倍数 $t=L_0^{aD}$。
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0.18em}
+\bibitem{edwards}
+K.~Edwards, \emph{Decomposing complete multipartite graphs},
+载于 \emph{Problems from the Eighteenth British Combinatorial Conference},
+2001，第 19 题。
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/bccp18.pdf#page=13}{会议题录}。
+\bibitem{tripartite}
+K.~Edwards, \emph{Edge decomposition of complete tripartite graphs},
+Discrete Mathematics \textbf{272} (2003), 269--275。
+\href{https://doi.org/10.1016/S0012-365X(03)00195-X}{期刊记录}。
+\bibitem{bush}
+K.~A.~Bush, \emph{Orthogonal arrays of index unity},
+Annals of Mathematical Statistics \textbf{23} (1952), 426--434。
+\href{https://doi.org/10.1214/aoms/1177729387}{期刊记录}。
+\bibitem{keevash}
+P.~Keevash, \emph{Coloured and directed designs}, 2018，修订于 2020。
+\href{https://arxiv.org/abs/1807.05770}{arXiv:1807.05770}。
+\end{thebibliography}
+\end{document}
+
+
